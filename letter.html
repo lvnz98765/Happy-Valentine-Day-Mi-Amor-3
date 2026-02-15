@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Letter 💌</title>
+
+<style>
+body{
+margin:0;
+background:#fff0f5;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+font-family:Segoe UI, sans-serif;
+perspective:1500px;
+padding:10px;
+}
+
+.book{
+width:95vw;
+max-width:400px;
+height:70vh;
+position:relative;
+}
+
+.page{
+width:100%;
+height:100%;
+position:absolute;
+transform-style:preserve-3d;
+transition:transform 1.2s ease;
+cursor:pointer;
+}
+
+.page.flipped{ transform:rotateY(-180deg); }
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(255,0,0,0.2);
+backface-visibility:hidden;
+padding:20px;
+box-sizing:border-box;
+}
+
+.front{
+display:flex;
+align-items:center;
+justify-content:center;
+background:#ff4d6d;
+color:white;
+font-size:clamp(18px,5vw,24px);
+text-align:center;
+}
+
+.back{
+transform:rotateY(180deg);
+overflow-y:auto;
+}
+
+#typed{
+white-space:pre-wrap;
+line-height:1.5;
+font-size:clamp(14px,4vw,18px);
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book">
+<div class="page" id="page">
+<div class="front">Tap to Open 💌</div>
+<div class="back"><div id="typed"></div></div>
+</div>
+</div>
+
+<button onclick="toggleMusic()">🎶 Music</button>
+<audio id="music" src="romantic.mp3" loop></audio>
+
+<script>
+const message=`
+Hi Les! It’s another year being each other’s Valentine. I am deeply grateful we’ve made it this far. We may have our grumpy days and our good days, but in the end, I don’t regret anything at all. 
+After every chapter we have gone through, I can’t imagine spending my life without you. It may sound a little cheesy or dramatic, but my whole heart belongs to you without hesitation. Right now, I am focused on having a beautiful future with you and being the best person I can be for you.
+Don’t ever doubt my love for you because at the end of the day, you are the only person I want and love the most. My only wish is for us to spend our future together where we are able to wake up right next to each other.
+I know some days will be hard and some days we are going to be more than okay, but in the end, I don’t want anything to drive us apart since my only goal is for us to be at peace. 
+Also, don’t ever forget we have grown a lot from what we had before, since now we can see each other, and now..you even know my secret too, which is being shorter, but oh well. You don’t know how much relief I felt when you accepted me the way I was, since it was quite an insecurity, but it just made me fall in love with you even more.
+So don’t ever be afraid to show your true self with or any embarrassing moment because trust me, I will never judge you. I can’t wait to build more memories together, mi amor. I love you to infinity and beyond. 
+I can’t wait to be yours and for you to be mine because I know we will be the happiest. I pinky promise 💌. 
+
+`;
+
+let i=0;
+function type(){
+if(i<message.length){
+document.getElementById("typed").innerHTML+=message.charAt(i);
+i++;
+setTimeout(type,30);
+}
+}
+
+document.getElementById("page").onclick=function(){
+this.classList.add("flipped");
+setTimeout(type,800);
+}
+
+function toggleMusic(){
+let music=document.getElementById("music");
+music.paused?music.play():music.pause();
+}
+</script>
+
+</body>
+</html>
